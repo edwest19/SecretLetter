@@ -113,13 +113,32 @@ All of this is .NET's built-in cryptography, which uses Windows' own (CNG). Secr
 - Letters must be `.md` files, and encrypted letters `.file` files.
 - 64-bit (x64) Windows only.
 
+## Command-line interface (`SecretLetter.Cli`)
+
+`SecretLetter.Cli` is a cross-platform (.NET 10) command-line tool that uses `SecretLetter.Core` directly with the exact same `SLTR` v1 format, zero network access, and zero third-party packages. Files encrypted on Linux, macOS, or Windows with `secretletter` open unchanged in the Windows desktop app (and vice versa).
+
+```bash
+# Generate a new 32-byte root key into config.json
+secretletter keygen --out config.json
+
+# Encrypt a .md letter into a .file (passphrase via env var or --passphrase-stdin; never on the command line)
+export SECRETLETTER_PASSPHRASE="correct horse battery staple"
+secretletter encrypt --in letter.md --out letter.file --config config.json
+
+# Decrypt a .file back into a .md letter
+secretletter decrypt --in letter.file --out letter.md --config config.json
+```
+
+Pass `--key-env VAR` instead of `--config` to read the 64-hex key from an environment variable, or `--passphrase-stdin` to pipe the passphrase on standard input. Existing non-empty output files are never overwritten unless `--force` is passed.
+
 ## Projects
 
 | Project | What it is |
 |---|---|
 | `SecretLetter.Core` | Encryption, file rules, settings. No user interface; has all the tests |
+| `SecretLetter.Cli` | Cross-platform command-line tool (.NET 10, local only, calls `SecretLetter.Core`) |
 | `SecretLetter.UI` | WinUI 3 desktop app (.NET 10), packaged as an MSIX (full trust) |
-| `SecretLetter.Core.Tests` | MSTest tests |
+| `SecretLetter.Core.Tests` | MSTest tests (Core, CLI, repository rules, README claims, and release rules) |
 
 ## Building and testing
 
