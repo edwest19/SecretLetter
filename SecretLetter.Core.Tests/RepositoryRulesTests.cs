@@ -1,7 +1,8 @@
 // ============================================================================
 // Copyright (c) 2026 Ed. Licensed under the MIT License (see LICENSE).
-// AI-GENERATED CODE: This file was written by Claude (Anthropic), following
-// RepositoryRulesTests in edwest19/SecretKey.
+// AI-GENERATED CODE (partial): This file was written by Claude (Anthropic), following
+// RepositoryRulesTests in edwest19/SecretKey. Antigravity (Google) added SecretLetter.Cli
+// to AppProjectFolders so the no-network rule is enforced on the CLI too.
 // SecretLetter is a project built with AI-generated code; see README.md.
 // ============================================================================
 using System.Text.RegularExpressions;
@@ -28,7 +29,8 @@ public sealed class RepositoryRulesTests
     };
 
     // The app projects; the test project is left out because it contains these words itself.
-    private static readonly string[] AppProjectFolders = { "SecretLetter.Core", "SecretLetter.UI" };
+    // AI-generated (Antigravity): include SecretLetter.Cli in the local-only network scan.
+    private static readonly string[] AppProjectFolders = { "SecretLetter.Core", "SecretLetter.UI", "SecretLetter.Cli" };
 
     [TestMethod]
     public void OnlyAllowedMicrosoftPackagesAreReferenced()

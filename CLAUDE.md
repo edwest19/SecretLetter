@@ -60,6 +60,7 @@ The purpose of the project is to build a real app with AI-generated code. AI ass
 | `SecretLetter.Core/AppConfig.cs` | `config.json` (paths and key) |
 | `SecretLetter.Core/UserSettings.cs` | `settings.json` (the config folder used last) |
 | `SecretLetter.Core/AtomicFile.cs` | Writes a file all at once through a temporary file |
+| `SecretLetter.Cli/` | Cross-platform .NET 10 CLI (`secretletter`). Local only; calls `SecretLetter.Core` for everything |
 | `SecretLetter.UI/` | WinUI 3 desktop app, packaged as MSIX (full trust). Calls `SecretLetter.Core` for everything |
 | `SecretLetter.Core.Tests/` | MSTest tests (see the claims map below) |
 | `docs/file-format.md` | Exact file format, key derivation and test vector |
